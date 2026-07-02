@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zone Intrusion Monitor</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Zone Intrusion Monitor</h1>
+      <p class="subtitle">Draw a boundary · Person detection · Live alarm</p>
+    </div>
+    <div id="statusBar" class="status-bar">
+      <span id="aiStatus" class="pill">Loading AI…</span>
+      <span id="personCount" class="pill">0 persons</span>
+      <span id="alertStatus" class="pill pill-ok">No intrusion</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="video-panel">
+      <div class="toolbar">
+        <label>
+          Video source
+          <select id="sourceSelect">
+            <option value="/samples/camera_1.mp4">Sample: Pedestrian street (local)</option>
+            <option value="/samples/camera_2.mp4">Sample: Parking lot (local)</option>
+            <option value="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4">Internet: People walking (MP4)</option>
+            <option value="webcam">Webcam (your camera)</option>
+          </select>
+        </label>
+        <button id="drawBtn" type="button" class="btn">Draw Boundary</button>
+        <button id="clearZoneBtn" type="button" class="btn btn-secondary">Clear Boundary</button>
+        <button id="previewBtn" type="button" class="btn btn-secondary">Preview Detection</button>
+        <button id="startBtn" type="button" class="btn btn-primary">Start Monitoring</button>
+        <button id="stopBtn" type="button" class="btn btn-secondary" disabled>Stop</button>
+      </div>
+
+      <div id="viewport" class="viewport">
+        <video id="video" playsinline muted loop crossorigin="anonymous"></video>
+        <canvas id="overlay"></canvas>
+        <div id="alarmBanner" class="alarm-banner hidden">⚠ PERSON IN RESTRICTED ZONE</div>
+      </div>
+
+      <p class="hint">
+        Click <strong>Draw Boundary</strong>, then click on the video to place polygon points (min 3).
+        Double-click or press <strong>Finish Zone</strong> to close the shape.
+        <button id="finishZoneBtn" type="button" class="link-btn">Finish Zone</button>
+      </p>
+    </section>
+
+    <aside class="side-panel">
+      <h2>Activity Log</h2>
+      <ul id="logList" class="log-list"></ul>
+
+      <h2>About video sources</h2>
+      <p class="note">
+        YouTube embeds cannot be analyzed in the browser (security restriction).
+        This app uses <strong>real MP4 video</strong> and <strong>webcam</strong> for live person detection.
+      </p>
+    </aside>
+  </main>
+
+  <audio id="alarmSound" preload="auto"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+  <script src="/web/app.js"></script>
+</body>
+</html>
